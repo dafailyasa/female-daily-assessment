@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  mysql-products:
+    image: mysql:8.0
+    container_name: mysql-products
+    restart: always
+    env_file:
+      - .env
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: ${DB_PRODUCTS_NAME}
+      MYSQL_USER: ${DB_PRODUCTS_USER}
+      MYSQL_PASSWORD: ${DB_PRODUCTS_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-products-data:/var/lib/mysql
+    networks:
+      - app-network
+
+  mysql-ratings:
+    image: mysql:8.0
+    container_name: mysql-ratings
+    restart: always
+    env_file:
+      - .env
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: ${DB_RATINGS_NAME}
+      MYSQL_USER: ${DB_RATINGS_USER}
+      MYSQL_PASSWORD: ${DB_RATINGS_PASSWORD}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-ratings-data:/var/lib/mysql
+    networks:
+      - app-network
+
+volumes:
+  mysql-products-data:
+  mysql-ratings-data:
+
+networks:
+  app-network:
+    driver: bridge
